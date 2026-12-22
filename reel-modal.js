@@ -20,6 +20,8 @@
      while it's open and Tab stays inside.
    - Delegated from the document, so it survives Barba page
      changes with no re-init.
+   - On a first visit the loop starts from its first shot as
+     the page loader lifts, not behind it.
 ========================================================= */
 
 (() => {
@@ -310,6 +312,37 @@
     }
 
   });
+
+
+  /* -----------------------------------------
+     START WITH THE PAGE
+     The loop autoplays (and buffers) behind the page loader.
+     When the loader lifts, gsap.js drops "is-loading" from
+     <html>: go back to the first shot at that moment.
+  ----------------------------------------- */
+
+  const page = document.documentElement;
+
+  if (page.classList.contains("is-loading")) {
+
+    const lifted = new MutationObserver(() => {
+
+      if (page.classList.contains("is-loading")) return;
+
+      lifted.disconnect();
+
+      const loop = document.querySelector("[data-reel] video");
+
+      if (!loop) return;
+
+      loop.currentTime = 0;
+      loop.play().catch(() => {});
+
+    });
+
+    lifted.observe(page, { attributes: true, attributeFilter: ["class"] });
+
+  }
 
 
   /* -----------------------------------------
