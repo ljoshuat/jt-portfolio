@@ -1,14 +1,16 @@
 """Builds the Services "How I Work" word artwork (outlines come from the site's own Druk Wide Bold)
    usage: build.py druk.woff2 neue.woff2 -> design.svg build.svg launch.svg how-words.css preview.html"""
-import sys,base64
+import sys,base64,json
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 druk,neue=sys.argv[1:3]
 f=TTFont(druk);gs=f.getGlyphSet();cm=f.getBestCmap();CAP=744
+# hand kerning in font units (1000/em), set by eye at display size: gap after each letter
+KERN={'DESIGN':[3,10,4,0,-7],'BUILD':[2,-4,-12,-3],'LAUNCH':[62,-58,-4,0,2]}
 def n(v): return ('%.0f'%v)
 def word(w):
     out=[];x=0;L0=None
-    for c in w:
+    for i,c in enumerate(w):
         g=gs[cm[ord(c)]];p=DecomposingRecordingPen(gs);g.draw(p)
         d='';pts=[];cur=None;segs=[]
         T=lambda q:(q[0]+x,CAP-q[1])
@@ -17,13 +19,13 @@ def word(w):
             elif op=='lineTo': cur=T(a[0]);d+='L%s %s'%tuple(map(n,cur));pts.append(cur)
             elif op=='qCurveTo':
                 q=[T(b) for b in a]
-                for i in range(len(q)-1):
-                    c0=q[i];e=q[i+1] if i==len(q)-2 else ((q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2)
+                for j in range(len(q)-1):
+                    c0=q[j];e=q[j+1] if j==len(q)-2 else ((q[j][0]+q[j+1][0])/2,(q[j][1]+q[j+1][1])/2)
                     d+='Q%s %s %s %s'%tuple(map(n,(*c0,*e)))
                     cur=e
                 pts.append(cur);segs.append(q)
             elif op=='closePath': d+='Z'
-        out.append(dict(c=c,d=d,pts=list(dict.fromkeys((round(a),round(b)) for a,b in pts)),segs=segs));x+=g.width
+        out.append(dict(c=c,d=d,pts=list(dict.fromkeys((round(a),round(b)) for a,b in pts)),segs=segs));x+=g.width+(KERN[w][i] if i<len(w)-1 else 0)
     # trim side bearings so the word sits hard on both margins
     xs=[p[0] for l in out for p in l['pts']]
     return out,min(xs),max(xs)
@@ -54,9 +56,11 @@ H='<g class="w-hand"><path class="w-hl" d="M%d %dH%d"/><path class="w-hd" d="M%d
 des=svg('is-design',design[1],design[2],design[3].replace('@@H@@',H))
 css=open('how-words.css').read()
 open('design.svg.html','w').write(des);open('build.svg.html','w').write(build);open('launch.svg.html','w').write(launch)
+CDN='https://cdn.prod.website-files.com/6ac66533162bac8c8f01fb1b/'
+ICONS=[CDN+'6ac66533162bac8c8f01fc35_design-icon-theme-test.json',CDN+'6ac66533162bac8c8f01fc3b_development-icon-theme.json','https://cdn.jsdelivr.net/gh/ljoshuat/jt-portfolio@2f149b2edf8758357a7ed623732b29a6aca9705e/assets/lottie/launch-icon-hit.json']
 copy=[('Design',des,"We start with the idea. I dig into your goals, sketch a few directions and land on one we're both excited about before anything gets polished."),('Build',build,"Then I make it real, in code, in print files or on set. You see progress as it happens, not just a big reveal at the end."),('Launch',launch,"We ship it clean and on time. After launch I stick around to tune it, measure it and help it grow.")]
-sec='<div class="svc-words">'+''.join('<div class="svc-word"><h3 class="svc-word-name">%s</h3><div class="svc-word-art">%s</div><p class="hero-p svc-word-copy">%s</p></div>'%c for c in copy)+'</div>'
+sec='<div class="svc-words">'+''.join('<div class="svc-word"><h3 class="svc-word-name">%s</h3><div class="svc-word-art">%s</div><div class="svc-word-row"><div class="svc-step-icon svc-word-icon" data-svc-lottie="%s"></div><p class="hero-p svc-word-copy">%s</p></div></div>'%(n,a,u,t) for (n,a,t),u in zip(copy,ICONS))+'</div>'
 open('section.html','w').write(sec)
 ff=''.join('@font-face{font-family:"%s";font-weight:%s;src:url(data:font/woff2;base64,%s)}'%(a,w,base64.b64encode(open(p,'rb').read()).decode()) for a,w,p in(('Druk Wide Web',700,druk),('Ppneuemontreal',400,neue)))
-open('preview.html','w').write(open('preview.tpl.html').read().replace('/*FONTS*/',ff).replace('/*CSS*/',css).replace('<!--SEC-->',sec))
+open('preview.html','w').write(open('preview.tpl.html').read().replace('/*FONTS*/',ff).replace('/*CSS*/',css).replace('<!--SEC-->',sec).replace('/*ICONS*/','var ICONS='+json.dumps(dict(zip(ICONS,[json.load(open('icons/%s.json'%n)) for n in('design','build','launch')])))))
 print(len(des),len(build),len(launch),len(css), hx,hy)
