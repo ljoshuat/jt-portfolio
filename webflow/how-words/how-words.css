@@ -1,0 +1,33 @@
+.svc-words{display:flex;flex-direction:column;gap:clamp(4.5rem,8vw,7.5rem)}
+.svc-word{view-timeline:--svcw block}
+.svc-word-name{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.svc-w{display:block;width:100%;height:auto;overflow:visible}
+.svc-word-copy{margin:clamp(1.5rem,2.4vw,2.25rem) 0 0;max-width:42ch;text-wrap:pretty}
+.svc-w path,.svc-w use{vector-effect:non-scaling-stroke}
+.svc-w .w-line{fill:none;stroke:var(--color--text-primary);stroke-width:var(--w-sw,6);vector-effect:none;stroke-linejoin:round;stroke-dasharray:1 1}
+.svc-w .w-pt,.svc-w .w-pt-in{fill:none;stroke-linecap:square;stroke:var(--color--accent);stroke-width:7px}
+.svc-w .w-pt-in{stroke:var(--color--bg-primary);stroke-width:4.5px}
+.svc-w .w-hl{fill:none;stroke:var(--color--accent);stroke-width:1px}
+.svc-w .w-hd{fill:none;stroke:var(--color--accent);stroke-width:7px;stroke-linecap:round}
+.svc-w .w-plan{fill:none;stroke:color-mix(in srgb,var(--color--text-primary) 60%,transparent);stroke-width:1px}
+.svc-w .w-brick{fill:var(--color--text-primary)}
+.svc-w .w-go{fill:var(--color--accent)}
+.svc-w .w-go{transform-box:view-box;transform-origin:0 100%}
+@media (min-width:768px){.svc-word-copy{margin-left:calc((100% - 2rem)*.4651 + 2rem);padding-left:clamp(2rem,5vw,6rem);max-width:none;width:auto}}
+@media (max-width:1199px){.svc-w{--w-sw:8}}
+@media (max-width:991px){.svc-w{--w-sw:10}}
+@media (max-width:767px){.svc-w{--w-sw:14}.svc-w .w-pt{stroke-width:5px}.svc-w .w-pt-in{stroke-width:3px}.svc-w .w-hd{stroke-width:5px}}
+@media (max-width:479px){.svc-w{--w-sw:18}.svc-w .w-pt{stroke-width:4px}.svc-w .w-pt-in{stroke-width:2.2px}.svc-w .w-hd{stroke-width:4px}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.svc-w :is(.w-line,.w-pt,.w-pt-in,.w-hand,.w-brick,.w-go){animation:1s linear both;animation-timeline:--svcw}
+.svc-w .w-line{animation-name:svcw-draw;animation-range:cover calc(12% + var(--i)*3%) cover calc(30% + var(--i)*3%)}
+.svc-w g>.w-pt,.svc-w .w-pt-in{animation-name:svcw-show;animation-range:cover calc(12% + var(--i)*3%) cover calc(15% + var(--i)*3%)}
+.svc-w .w-hand{animation-name:svcw-show;animation-range:cover 44% cover 48%}
+.svc-w .w-hand .w-pt{animation:none}
+.svc-w .w-brick{animation-name:svcw-lay;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-range:cover calc(12% + var(--k)*1.2%) cover calc(20% + var(--k)*1.2%)}
+.svc-w .w-go{animation-name:svcw-go;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-range:cover 8% cover 46%}
+}}
+@keyframes svcw-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes svcw-show{from{opacity:0}to{opacity:1}}
+@keyframes svcw-lay{from{opacity:0;transform:translateY(-320px)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes svcw-go{from{transform:translateX(-110%) skewX(-14deg)}70%{transform:translateX(0) skewX(-14deg)}to{transform:none}}

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How I Work: Services section</title><style>/*FONTS*/
+:root{--color--bg-primary:#0a0f12;--color--text-primary:#f7f7f7;--color--text-gray:#a7a7a7;--color--accent:#daf40a}
+.light-theme{--color--bg-primary:#f7f7f7;--color--text-primary:#0a0f12;--color--text-gray:#52534e;--color--accent:#0a0f12}
+.vibe-theme{--color--bg-primary:#daf40a;--color--text-primary:#0a0f12;--color--text-gray:#0a0f12;--color--accent:#0a0f12}
+*{box-sizing:border-box}body{margin:0;background:var(--color--bg-primary);color:var(--color--text-primary);font-family:Ppneuemontreal,Arial,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.pad{padding:0 clamp(1.25rem,4vw,3.375rem)}.lead{min-height:62vh;display:flex;align-items:flex-end;padding-bottom:6rem}.end{height:70vh}
+.about_stats-heading{margin:0 0 clamp(3rem,6vw,5.5rem);font:700 clamp(2.5rem,1rem + 3vw,5rem)/1 "Druk Wide Web",sans-serif;text-transform:uppercase}.about_stats-heading span{display:block}.about_stats-accent{color:var(--color--accent)}
+.hero-p{color:var(--color--text-gray);font-size:clamp(1.125rem,1.05rem + .35vw,1.375rem);letter-spacing:.02em}
+.row{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;width:100%}.row b{font:700 clamp(1.5rem,1rem + 1.4vw,2.5rem)/1 "Druk Wide Web";text-transform:uppercase}.row p{margin:0;padding-left:clamp(2rem,5vw,6rem)}@media(max-width:767px){.row{grid-template-columns:1fr}.row p{padding:0}}
+.sw{position:fixed;right:1rem;bottom:1rem;display:flex;gap:.25rem;z-index:9}.sw button{font:400 .875rem Ppneuemontreal,Arial;min-height:44px;padding:0 1rem;border-radius:12px;border:1px solid currentColor;background:var(--color--bg-primary);color:var(--color--text-primary);cursor:pointer}.sw button[aria-pressed=true]{background:var(--color--text-primary);color:var(--color--bg-primary)}
+/*CSS*/</style></head><body>
+<div class="pad lead"><div class="row"><b>Motion &<br>Interaction</b><p class="hero-p">Movement is what people remember. I storyboard and animate spots, and add the small moments on a site that make people stop and play with it.</p></div></div>
+<section class="pad svc-how"><h2 class="about_stats-heading"><span>How I</span><span class="about_stats-accent">Work</span></h2><!--SEC--></section><div class="end"></div>
+<div class="sw" role="group" aria-label="Theme"><button aria-pressed="true" data-t="">Dark</button><button aria-pressed="false" data-t="light-theme">Light</button><button aria-pressed="false" data-t="vibe-theme">Vibe</button></div>
+<script>document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>{document.body.className=b.dataset.t;document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b))}))</script></body></html>
