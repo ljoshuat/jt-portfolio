@@ -18,7 +18,7 @@ main .svc-word .svc-word-icon path[fill]:not([fill=""]){fill:var(--color--accent
 .svc-w .w-brick{fill:var(--color--text-primary)}
 .svc-w .w-go{fill:var(--color--accent)}
 .svc-w .w-go{transform-box:view-box;transform-origin:0 100%}
-@media (min-width:768px){.svc-word-row{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem}.svc-word-copy{padding-left:clamp(2rem,5vw,6rem)}.svc-word .svc-word-icon{width:3.75rem;height:3.75rem;justify-self:end;margin-right:calc(-.75rem - clamp(2rem,5vw,6rem))}}
+@media (min-width:768px){.svc-word-row{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem}.svc-word-copy{padding-left:clamp(2rem,5vw,6rem)}.svc-word .svc-word-icon{width:3.33rem;height:3.33rem;margin-top:-.125rem;justify-self:end;margin-right:calc(-.875rem - clamp(2rem,5vw,6rem))}}
 @media (max-width:1199px){.svc-w{--w-sw:8}}
 @media (max-width:991px){.svc-w{--w-sw:10}}
 @media (max-width:767px){.svc-w{--w-sw:14}.svc-w .w-pt{stroke-width:5px}.svc-w .w-pt-in{stroke-width:3px}.svc-w .w-hd{stroke-width:5px}}
