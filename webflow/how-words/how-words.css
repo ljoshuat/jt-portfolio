@@ -3,9 +3,9 @@
 .svc-word{view-timeline:--svcw block}
 .svc-word-name{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .svc-word svg.svc-w{display:block;width:100%;height:auto;overflow:visible}
-.svc-word-row{display:flex;align-items:flex-start;gap:1.25rem;margin-top:clamp(1.5rem,2.6vw,2.5rem)}
+.svc-word-row{display:flex;align-items:flex-start;gap:1rem;margin-top:clamp(1.5rem,2.6vw,2.5rem)}
 .svc-word-copy{flex:1;margin:0;text-wrap:pretty}
-.svc-word .svc-word-icon{flex:none;width:4rem;height:4rem}
+.svc-word .svc-word-icon{flex:none;width:3.25rem;height:3.25rem;margin-top:.125rem}
 main .svc-word .svc-word-icon path[stroke]{stroke:var(--color--text-primary)!important}
 main .svc-word .svc-word-icon path[fill]:not([fill=""]){fill:var(--color--accent)!important}
 .svc-w path,.svc-w use{vector-effect:non-scaling-stroke}
@@ -18,7 +18,7 @@ main .svc-word .svc-word-icon path[fill]:not([fill=""]){fill:var(--color--accent
 .svc-w .w-brick{fill:var(--color--text-primary)}
 .svc-w .w-go{fill:var(--color--accent)}
 .svc-w .w-go{transform-box:view-box;transform-origin:0 100%}
-@media (min-width:768px){.svc-word-row{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem}.svc-word-copy{padding-left:clamp(2rem,5vw,6rem)}.svc-word .svc-word-icon{width:clamp(6rem,9vw,8.5rem);height:clamp(6rem,9vw,8.5rem)}}
+@media (min-width:768px){.svc-word-row{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem}.svc-word-copy{padding-left:clamp(2rem,5vw,6rem)}.svc-word .svc-word-icon{width:3.75rem;height:3.75rem;justify-self:end;margin-right:calc(-.75rem - clamp(2rem,5vw,6rem))}}
 @media (max-width:1199px){.svc-w{--w-sw:8}}
 @media (max-width:991px){.svc-w{--w-sw:10}}
 @media (max-width:767px){.svc-w{--w-sw:14}.svc-w .w-pt{stroke-width:5px}.svc-w .w-pt-in{stroke-width:3px}.svc-w .w-hd{stroke-width:5px}}

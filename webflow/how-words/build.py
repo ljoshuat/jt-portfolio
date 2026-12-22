@@ -62,5 +62,5 @@ copy=[('Design',des,"We start with the idea. I dig into your goals, sketch a few
 sec='<div class="svc-words">'+''.join('<div class="svc-word"><h3 class="svc-word-name">%s</h3><div class="svc-word-art">%s</div><div class="svc-word-row"><div class="svc-step-icon svc-word-icon" data-svc-lottie="%s"></div><p class="hero-p svc-word-copy">%s</p></div></div>'%(n,a,u,t) for (n,a,t),u in zip(copy,ICONS))+'</div>'
 open('section.html','w').write(sec)
 ff=''.join('@font-face{font-family:"%s";font-weight:%s;src:url(data:font/woff2;base64,%s)}'%(a,w,base64.b64encode(open(p,'rb').read()).decode()) for a,w,p in(('Druk Wide Web',700,druk),('Ppneuemontreal',400,neue)))
-open('preview.html','w').write(open('preview.tpl.html').read().replace('/*FONTS*/',ff).replace('/*CSS*/',css).replace('<!--SEC-->',sec).replace('/*ICONS*/','var ICONS='+json.dumps(dict(zip(ICONS,[json.load(open('icons/%s.json'%n)) for n in('design','build','launch')])))))
+open('preview.html','w').write(open('preview.tpl.html').read().replace('/*FONTS*/',ff).replace('/*CSS*/',css).replace('<!--SEC-->',sec).replace('/*PLAYER*/',open('svcicon.js').read()).replace('/*ICONS*/','window.jtIconData='+json.dumps(dict(zip(ICONS,[json.load(open('icons/%s.json'%n)) for n in('design','build','launch')])))))
 print(len(des),len(build),len(launch),len(css), hx,hy)
